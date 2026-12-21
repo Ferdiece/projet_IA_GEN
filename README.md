@@ -12,8 +12,8 @@ fichiers Python (815 lignes), trois documents et une suite de tests métier.
 - Quatre niveaux N0, N1, N2, N3 implémentés.
 - 40 questions et corpus gelés par SHA-256, avant l'implémentation du RAG.
 - 50 tests du dépôt et 21 tests de l'assistant exécutés localement.
-- Le CSV est vide (en-têtes seulement) : aucune mesure OpenAI réelle n'a été effectuée.
-- Rapport préparatoire 4 pages dans artifacts/Rapport_CodeAtlas.pdf.
+- Le fichier results.csv contient les 320 essais réalisés et leurs notes.
+- Rapport final de 4 pages dans artifacts/Rapport_CodeAtlas.pdf.
 - Générateur de vidéo MP4 3 min 41 s à partir des réponses et scores, sans voix.
 - Aucun secret réel dans le dépôt. Un modèle actuel et économique est choisi :
   gpt-6-luna, embeddings text-embedding-3-small. Une clé OpenAI API avec les
@@ -178,7 +178,7 @@ faire monter le score. Le rapport signalera les mesures incomplètes.
     finish.py         génération des livrables
     make_report.py    rapport PDF 4 pages
     make_video.py     vidéo MP4 (texte commenté)
-    results.csv       essais et notes (initialement vide)
+    results.csv       320 essais et notes
     DEMO.md           déroulé de la narration et commandes
     artifacts/        métriques, rapport, vidéo après évaluation
 
