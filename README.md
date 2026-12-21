@@ -1,4 +1,4 @@
-# CodeAtlas — assistant de compréhension d'un projet de code
+﻿# CodeAtlas — assistant de compréhension d'un projet de code
 
 **ECE Paris · DATA & IA APP · IA générative**  
 Ferdinand Deloison | Mathis Cauchie | Paul Chevalier
@@ -14,7 +14,7 @@ fichiers Python (815 lignes), trois documents et une suite de tests métier.
 - 50 tests du dépôt et 21 tests de l'assistant exécutés localement.
 - Le fichier results.csv contient les 320 essais réalisés et leurs notes.
 - Rapport final de 4 pages dans artifacts/Rapport_CodeAtlas.pdf.
-- Générateur de vidéo MP4 3 min 41 s à partir des réponses et scores, sans voix.
+- Générateur de vidéo MP4 3 min 20 s à partir des réponses et scores, sans voix.
 - Aucun secret réel dans le dépôt. Un modèle actuel et économique est choisi :
   gpt-6-luna, embeddings text-embedding-3-small. Une clé OpenAI API avec les
   accès adéquats et des crédits est indispensable (ChatGPT Plus ne les inclut pas).
@@ -163,7 +163,7 @@ faire monter le score. Le rapport signalera les mesures incomplètes.
 - Le rapport analyse jusqu'à cinq erreurs par niveau, toutes s'il y en a moins.
   Les commentaires intégraux, réponses, passages et traces sont dans le CSV.
 - Les scores humains ou du juge ne constituent pas une vérité absolue. La
-  performance réelle de chaque niveau reste à mesurer.
+  performance de chaque niveau figure dans le rapport final.
 
 ## 6. Structure
 
@@ -214,3 +214,4 @@ d'ajouter une narration humaine à la vidéo.
 ChatGPT a contribué au corpus, à la rédaction du benchmark avant RAG, au code,
 aux tests, à la rédaction et aux générateurs. Les auteurs doivent relire les
 livrables et juger les mesures réelles; aucun score n'a été fabriqué.
+

@@ -1,6 +1,6 @@
-# Vidéo 3 à 5 min - conduite de la démonstration
+﻿# Vidéo 3 à 5 min - conduite de la démonstration
 
-Le MP4 automatisé (221 secondes, texte commenté, sans voix) est créé par
+Le MP4 automatisé (200 secondes, texte commenté, sans voix) est créé par
 python make_video.py après la génération et la notation des 320 essais.
 Il utilise les réponses réellement écrites dans le CSV, pour Q21 et Q22 à chaque
 niveau, puis les valeurs recalculées et une erreur réelle.
@@ -31,3 +31,4 @@ Enregistrement terminal (facultatif, appels API facturables) :
 
 Ne pas afficher la clé API, ni utiliser la vidéo comme preuve d'un score
 si le benchmark n'a pas été réellement effectué.
+
