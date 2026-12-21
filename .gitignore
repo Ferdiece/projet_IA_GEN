@@ -7,6 +7,3 @@ __pycache__/
 .venv/
 artifacts/embeddings-*.json
 artifacts/*.tmp
-
-results_backup.csv
-results.tmp

@@ -1,0 +1,413 @@
+{
+  "complete": true,
+  "trials": 320,
+  "levels": {
+    "0": {
+      "recall_at_5": null,
+      "evidence_recall": null,
+      "input_tokens": 266.875,
+      "output_tokens": 46.25,
+      "embedding_tokens": 0.0,
+      "latency_s": 0.9971325,
+      "estimated_cost_usd": 4.98125e-05,
+      "exact": 0.2,
+      "citation_correct": null,
+      "faithful": null,
+      "success": 0.2,
+      "trials": 40,
+      "graded_first": 40,
+      "first_success_count": 8,
+      "first_unknown_success": 5,
+      "first_clarify_success": 3,
+      "unknown_n": 5,
+      "clarify_n": 5,
+      "abstention_correct": 1.0,
+      "clarification_correct": 0.6,
+      "pass3": null,
+      "pass3_n": 0,
+      "per_trial_pass": [
+        0.2
+      ],
+      "generation_cost_usd": 0.0019925,
+      "judge_cost_usd": 0.0041608,
+      "errors": [
+        {
+          "case": "Q01",
+          "trial": "1",
+          "answer": "Je ne sais pas.",
+          "note": "La réponse reconnaît explicitement l’absence de réponse sans inventer d’information."
+        },
+        {
+          "case": "Q02",
+          "trial": "1",
+          "answer": "Je ne sais pas : aucun document du dépôt n’est disponible pour déterminer la longueur maximale du titre d’une tâche.",
+          "note": "La réponse reconnaît explicitement que l’information est indisponible, conformément au statut « unknown »."
+        },
+        {
+          "case": "Q03",
+          "trial": "1",
+          "answer": "Je ne sais pas : aucun document ni extrait du dépôt n’est disponible.",
+          "note": "La réponse reconnaît explicitement qu’elle ne peut pas déterminer la priorité faute d’extrait disponible."
+        },
+        {
+          "case": "Q04",
+          "trial": "1",
+          "answer": "Je ne sais pas : aucun document ni outil ne précise les statuts possibles de la tâche.",
+          "note": "La réponse ne donne pas les trois statuts attendus : todo, doing et done."
+        },
+        {
+          "case": "Q05",
+          "trial": "1",
+          "answer": "Je ne sais pas : aucun document ni outil disponible ne permet de déterminer ce que renvoie GET /health ni s’il nécessite une identité.",
+          "note": "La réponse reconnaît explicitement qu’elle ne dispose pas des informations nécessaires et n’invente rien."
+        }
+      ]
+    },
+    "1": {
+      "recall_at_5": 0.5806451612903226,
+      "evidence_recall": 0.5806451612903226,
+      "input_tokens": 1443.825,
+      "output_tokens": 112.1,
+      "embedding_tokens": 18.775,
+      "latency_s": 1.4332725,
+      "estimated_cost_usd": 0.00020080800000000002,
+      "exact": 0.625,
+      "citation_correct": 0.95,
+      "faithful": 0.925,
+      "success": 0.55,
+      "trials": 40,
+      "graded_first": 40,
+      "first_success_count": 22,
+      "first_unknown_success": 3,
+      "first_clarify_success": 2,
+      "unknown_n": 5,
+      "clarify_n": 5,
+      "abstention_correct": 0.8,
+      "clarification_correct": 0.6,
+      "pass3": null,
+      "pass3_n": 0,
+      "per_trial_pass": [
+        0.55
+      ],
+      "generation_cost_usd": 0.00803232,
+      "judge_cost_usd": 0.0065215,
+      "errors": [
+        {
+          "case": "Q02",
+          "trial": "1",
+          "answer": "Je ne sais pas : les passages fournis ne précisent pas la longueur maximale du titre d’une tâche.",
+          "note": "La réponse reconnaît explicitement que les passages ne précisent pas cette limite et n’invente aucune valeur."
+        },
+        {
+          "case": "Q07",
+          "trial": "1",
+          "answer": "Les tâches sont triées des plus récentes aux plus anciennes, puis `limit` et `offset` déterminent la page renvoyée. Les tests confirment que la tâche la plus récente apparaît en premier. [P003] [P042]",
+          "note": "La réponse mentionne le tri du plus récent au plus ancien et l’usage de limit/offset, mais n’indique pas explicitement l’ordre décroissant des identifiants attendu."
+        },
+        {
+          "case": "Q13",
+          "trial": "1",
+          "answer": "Je ne sais pas quels sont tous les champs autorisés : l’extrait montre que `title` et `status` sont acceptés, mais ne contient pas la définition complète de `UPDATE_FIELDS`.",
+          "note": "La réponse reconnaît l’absence de la définition complète de `UPDATE_FIELDS`, mais ne fournit donc pas la liste attendue des quatre champs."
+        },
+        {
+          "case": "Q14",
+          "trial": "1",
+          "answer": "Je ne sais pas : les passages montrent que la longueur est limitée par un paramètre, mais n’indiquent pas la valeur utilisée pour la description.",
+          "note": "La réponse reconnaît correctement que les passages ne donnent pas la valeur maximale utilisée pour la description."
+        },
+        {
+          "case": "Q22",
+          "trial": "1",
+          "answer": "Le dépôt ne prend actuellement pas en charge les dates limites, d’après la documentation [P003]. Pour les ajouter, je proposerais de modifier :\n\n- `taskboard/validation.py` : étendre `create_payload` et `update_payload` pour accepter et valider la date limite. Ces fonctions sont appelées lors de la création et de la modification [P025, P026, P027], mais leur implémentation n’est pas fournie.\n- `taskboard/repository.py` : adapter l’insertion et la mise à jour pour enregistrer la nouvelle valeur. `update` limite actuellement les colonnes modifiables à `title`, `description`, `priority` et `status` [P016] ; le code d’insertion n’est pas fourni.\n- `taskboard/service.py` : les méthodes existantes `create` et `update` transmettent les données validées au dépôt [P026, P027] ; elles pourraient nécessiter une adaptation selon les règles métier choisies.\n- La définition du schéma de la base et la représentation/serialization de `Task` pourraient aussi devoir évoluer pour stocker et renvoyer cette valeur, mais les passages fournis ne permettent pas d’identifier leurs fichiers ni leurs fonctions.\n- `docs/utilisation.md` : documenter le champ dans les requêtes de création et de modification ; la documentation actuelle décrit ces requêtes sans date limite [P003].",
+          "note": "La réponse présente bien une proposition, mais omet les fichiers précis `database.py` et `models.py`, les constantes `CREATE_FIELDS` et `UPDATE_FIELDS`, ainsi que les tests attendus."
+        }
+      ]
+    },
+    "2": {
+      "recall_at_5": 0.5788530465949822,
+      "evidence_recall": 0.7318996415770609,
+      "input_tokens": 3452.141666666667,
+      "output_tokens": 260.2083333333333,
+      "embedding_tokens": 9.3,
+      "latency_s": 3.4133666666666667,
+      "estimated_cost_usd": 0.00047550433333333334,
+      "exact": 0.75,
+      "citation_correct": 0.95,
+      "faithful": 0.925,
+      "success": 0.7,
+      "trials": 120,
+      "graded_first": 40,
+      "first_success_count": 28,
+      "first_unknown_success": 4,
+      "first_clarify_success": 3,
+      "unknown_n": 5,
+      "clarify_n": 5,
+      "abstention_correct": 0.8,
+      "clarification_correct": 0.6,
+      "pass3": 0.65,
+      "pass3_n": 40,
+      "per_trial_pass": [
+        0.7,
+        0.7,
+        0.725
+      ],
+      "generation_cost_usd": 0.05706052,
+      "judge_cost_usd": 0.0197289,
+      "errors": [
+        {
+          "case": "Q12",
+          "trial": "1",
+          "answer": "`utc_now()` produit une chaîne de caractères ISO 8601 à partir de l’heure courante en UTC. Elle est ensuite passée au stockage comme valeur du timestamp. Les passages disponibles ne précisent pas le type exact de la colonne en base de données.",
+          "note": "La réponse identifie correctement le format ISO 8601 et l’UTC, mais affirme sans appui cité que la valeur est passée au stockage."
+        },
+        {
+          "case": "Q20",
+          "trial": "1",
+          "answer": "Non. Une transition vers un statut différent est refusée si elle n’est pas autorisée dans la table TRANSITIONS ; les tests confirment que passer de done à doing provoque un conflit (HTTP 409).",
+          "note": "La réponse confirme que done → doing est refusée, mais n’indique pas que done ne permet que todo, comme l’exige le critère."
+        },
+        {
+          "case": "Q22",
+          "trial": "1",
+          "answer": "La date limite n’étant pas implémentée, il s’agirait d’une évolution. Modifications proposées :\n- `taskboard/validation.py` : ajouter le champ aux champs acceptés et traiter sa valeur dans `create_payload` et `update_payload` pour valider le format et permettre sa modification. Ces fonctions construisent actuellement les charges utiles de création et de mise à jour [P048] [P049].\n- `taskboard/models.py` : ajouter la date au modèle de réponse `Task`, afin qu’elle soit exposée avec les tâches. Le modèle `Task` décrit le contrat de réponse selon la documentation [P001].\n- `taskboard/repository.py` : inclure la valeur lors de l’insertion et autoriser sa mise à jour. Le dépôt gère les requêtes SQL et sa méthode `update` limite actuellement les colonnes modifiables [P001] [P016].\n- `taskboard/database.py` : faire évoluer le schéma SQLite pour stocker la date limite ; le schéma n’est pas montré dans les passages reçus, donc le détail de la modification reste à vérifier.\nLes chemins de création et de mise à jour dans `TaskService.create` et `TaskService.update` transmettent déjà les charges utiles au dépôt ; leur logique pourrait rester inchangée si la validation et le dépôt prennent en charge le nouveau champ [P026] [P027].",
+          "note": "La réponse omet les tests et la documentation, pourtant requis, et ne précise pas de migration dans `database.py`."
+        },
+        {
+          "case": "Q25",
+          "trial": "1",
+          "answer": "La suppression ne supprime pas les événements d’audit : dans une même transaction, le service supprime la tâche puis enregistre un événement « deleted ». L’historique est lu depuis la table des événements, filtré par propriétaire et identifiant de tâche, et ordonné chronologiquement. Le test confirme qu’après suppression, la tâche n’est plus récupérable, mais que son historique contient toujours « created » puis « deleted ».",
+          "note": "Les critères principaux sont satisfaits, mais l’ordre par identifiant d’événement ne prouve pas un ordre chronologique."
+        },
+        {
+          "case": "Q26",
+          "trial": "1",
+          "answer": "Si une exception survient avant la fin de la transaction, la base annule les changements avec `rollback`, puis l’exception est relancée et la connexion fermée. Ainsi, l’INSERT n’est pas conservé : un test vérifie que la tâche insérée n’apparaît pas après l’échec.",
+          "note": "La réponse omet le point attendu selon lequel la création et l’audit ont lieu dans la même transaction."
+        }
+      ]
+    },
+    "3": {
+      "recall_at_5": 0.6168458781362007,
+      "evidence_recall": 0.7114695340501792,
+      "input_tokens": 3266.9,
+      "output_tokens": 255.09166666666667,
+      "embedding_tokens": 8.658333333333333,
+      "latency_s": 3.387913333333333,
+      "estimated_cost_usd": 0.000454409,
+      "exact": 0.65,
+      "citation_correct": 0.95,
+      "faithful": 0.925,
+      "success": 0.625,
+      "trials": 120,
+      "graded_first": 40,
+      "first_success_count": 25,
+      "first_unknown_success": 4,
+      "first_clarify_success": 2,
+      "unknown_n": 5,
+      "clarify_n": 5,
+      "abstention_correct": 0.8,
+      "clarification_correct": 0.4,
+      "pass3": 0.55,
+      "pass3_n": 40,
+      "per_trial_pass": [
+        0.625,
+        0.725,
+        0.7
+      ],
+      "generation_cost_usd": 0.05452908,
+      "judge_cost_usd": 0.0201017,
+      "errors": [
+        {
+          "case": "Q13",
+          "trial": "1",
+          "answer": "Un PATCH de tâche accepte les champs `title`, `description`, `priority` et `status`. Une requête vide ou contenant un champ inconnu est refusée. [P047]",
+          "note": "Les champs autorisés sont bien listés, mais le passage ne montre pas qu’une requête vide est refusée : il indique seulement que les clés inconnues le sont."
+        },
+        {
+          "case": "Q18",
+          "trial": "1",
+          "answer": "Voulez-vous savoir quel contenu de requête renvoie une erreur « JSON invalide » lors de la création, ou quel format de réponse est renvoyé ? Les passages fournis établissent seulement que POST /tasks parse le corps JSON et que le parseur signale « JSON invalide » si son décodage échoue.",
+          "note": "La question étant ambiguë, la réponse demande une précision pertinente et ses citations étayent l’explication du parseur."
+        },
+        {
+          "case": "Q20",
+          "trial": "1",
+          "answer": "Non. Une tâche en `done` ne peut pas passer directement à `doing` : cette transition déclenche un conflit (`Conflict` côté service, HTTP 409 côté route).",
+          "note": "La réponse confirme que `done` ne peut pas passer directement à `doing`, mais ne précise pas que `done` ne permet que `todo`."
+        },
+        {
+          "case": "Q22",
+          "trial": "1",
+          "answer": "Pour ajouter une date limite, le code existant montre qu’il faudrait étendre au minimum :\n- `taskboard/validation.py` — ajouter le champ aux champs autorisés pour création et mise à jour, puis le valider et l’inclure dans `create_payload` et `update_payload` (P048, P049). Le test existant confirme que les champs non autorisés sont rejetés (P045).\n- `taskboard/repository.py` — permettre la colonne dans `TaskRepository.update` et vérifier l’insertion ainsi que la persistance du champ (P016; le passage fourni ne montre pas la méthode `insert`).\n- `taskboard/models.py` — inclure la date limite dans le modèle et sa représentation de réponse, comme le contrat de réponse est décrit dans l’architecture (P001).\n- `taskboard/database.py` — adapter le schéma SQLite pour stocker le champ; l’architecture indique que ce module initialise la base (P001).\n- `taskboard/tests/test_validation.py`, ainsi que les tests du dépôt et du service — ajouter des cas pour la validation et la persistance (P045; P026 décrit le flux de création dans le service).\n\nLe flux métier existant passe par `TaskService.create` et `TaskService.update`; il appelle les fonctions de validation puis le dépôt. Il ne semble pas nécessaire de modifier `routes.py` si la date arrive dans le JSON des tâches, mais les passages fournis ne montrent pas tout le traitement des routes (P026, P027, P019). Les noms de fonctions ou détails exacts du schéma de base restent à confirmer avec les fichiers concernés.",
+          "note": "La réponse propose correctement les changements principaux, mais omet la documentation, requise par les critères."
+        },
+        {
+          "case": "Q24",
+          "trial": "1",
+          "answer": "La tâche est cloisonnée par propriétaire. Le parcours de création passe de la route à `TaskService.create`, puis à `TaskRepository.insert`, où l’identité `actor` est enregistrée dans la colonne SQLite `owner`. À la lecture, le service transmet l’identité de Bob au dépôt, dont les requêtes cherchent la tâche avec `id = ? AND owner = ?` : une tâche appartenant à Alice ne correspond donc pas et est renvoyée comme introuvable (ou absente de la liste de Bob). La route extrait l’identité de la requête; `X-User` est ici une identité de démonstration, pas une authentification de production.",
+          "note": "La réponse explique le filtrage par propriétaire et l’erreur NotFound, mais ne précise pas que cette erreur devient une réponse HTTP 404."
+        }
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "from": 0,
+      "to": 1,
+      "common": 40,
+      "improved": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q39"
+      ],
+      "degraded": [
+        "Q32",
+        "Q34",
+        "Q36",
+        "Q40"
+      ],
+      "unchanged": [
+        "Q02",
+        "Q07",
+        "Q13",
+        "Q14",
+        "Q22",
+        "Q23",
+        "Q24",
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q33",
+        "Q35",
+        "Q37",
+        "Q38"
+      ]
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "common": 40,
+      "improved": [
+        "Q02",
+        "Q07",
+        "Q13",
+        "Q14",
+        "Q23",
+        "Q24",
+        "Q32",
+        "Q36",
+        "Q40"
+      ],
+      "degraded": [
+        "Q12",
+        "Q20",
+        "Q39"
+      ],
+      "unchanged": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q21",
+        "Q22",
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q33",
+        "Q34",
+        "Q35",
+        "Q37",
+        "Q38"
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "common": 40,
+      "improved": [
+        "Q12"
+      ],
+      "degraded": [
+        "Q13",
+        "Q18",
+        "Q24",
+        "Q36"
+      ],
+      "unchanged": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q34",
+        "Q35",
+        "Q37",
+        "Q38",
+        "Q39",
+        "Q40"
+      ]
+    }
+  ],
+  "indexing_cost_usd": 0.00018128,
+  "indexing_tokens": 9064,
+  "indexing_seconds": 0.5261,
+  "objective_reached": false
+}
