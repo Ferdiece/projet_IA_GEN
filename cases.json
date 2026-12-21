@@ -1,0 +1,760 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct",
+    "question": "Quel est le port HTTP par défaut du serveur Taskboard ?",
+    "expected": [
+      "8090"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/config.py",
+        "start": 8,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "direct",
+    "question": "Quelle est la longueur maximale du titre d'une tâche ?",
+    "expected": [
+      "120 caractères"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/validation.py",
+        "start": 37,
+        "end": 40
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "direct",
+    "question": "Quelle est la priorité attribuée par défaut lors de la création ?",
+    "expected": [
+      "normal"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/validation.py",
+        "start": 39,
+        "end": 42
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "direct",
+    "question": "Quels sont les trois statuts possibles de la tâche ?",
+    "expected": [
+      "todo",
+      "doing",
+      "done"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/models.py",
+        "start": 3,
+        "end": 6
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "direct",
+    "question": "Que renvoie GET /health et nécessite-t-il une identité ?",
+    "expected": [
+      "HTTP 200",
+      "ok true",
+      "pas d'identité"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/routes.py",
+        "start": 41,
+        "end": 44
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "direct",
+    "question": "Quelle exception et quel code HTTP représentent une transition interdite ?",
+    "expected": [
+      "Conflict",
+      "409"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/errors.py",
+        "start": 21,
+        "end": 24
+      },
+      {
+        "path": "taskboard/service.py",
+        "start": 49,
+        "end": 52
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "direct",
+    "question": "Comment la pagination des tâches est-elle triée ?",
+    "expected": [
+      "id décroissant",
+      "LIMIT et OFFSET"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/repository.py",
+        "start": 30,
+        "end": 33
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "direct",
+    "question": "Quelle est la valeur maximale autorisée de limit ?",
+    "expected": [
+      "50"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/config.py",
+        "start": 9,
+        "end": 12
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "direct",
+    "question": "Quel en-tête transmet l'identité de démonstration ?",
+    "expected": [
+      "X-User"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/auth.py",
+        "start": 7,
+        "end": 10
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "direct",
+    "question": "Quelle méthode de Database garantit un rollback en cas d'exception ?",
+    "expected": [
+      "transaction",
+      "rollback"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/database.py",
+        "start": 45,
+        "end": 48
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "direct",
+    "question": "Quelle route HTTP supprime une tâche et quel statut renvoie-t-elle ?",
+    "expected": [
+      "DELETE /tasks/{id}",
+      "204"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/routes.py",
+        "start": 70,
+        "end": 73
+      },
+      {
+        "path": "docs/utilisation.md",
+        "start": 6,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "direct",
+    "question": "Comment est stocké le timestamp généré par utc_now ?",
+    "expected": [
+      "UTC",
+      "ISO 8601"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/service.py",
+        "start": 14,
+        "end": 17
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "direct",
+    "question": "Quels champs sont autorisés lors d'un PATCH de tâche ?",
+    "expected": [
+      "title",
+      "description",
+      "priority",
+      "status"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/validation.py",
+        "start": 5,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "direct",
+    "question": "Quel est le maximum de caractères d'une description ?",
+    "expected": [
+      "1000"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/validation.py",
+        "start": 38,
+        "end": 41
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "direct",
+    "question": "Dans quelle table sont stockés les événements ?",
+    "expected": [
+      "events"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/database.py",
+        "start": 16,
+        "end": 19
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "direct",
+    "question": "Quelle variable d'environnement modifie le chemin de base SQLite ?",
+    "expected": [
+      "TASKBOARD_DB"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/config.py",
+        "start": 15,
+        "end": 18
+      }
+    ]
+  },
+  {
+    "id": "Q17",
+    "category": "direct",
+    "question": "Quel test vérifie que le titre est nettoyé des espaces ?",
+    "expected": [
+      "test_trim_title",
+      "create_payload retire les espaces"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/tests/test_validation.py",
+        "start": 5,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "direct",
+    "question": "Quelle réponse renvoie un JSON invalide à la création ?",
+    "expected": [
+      "422",
+      "validation_error"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/tests/test_routes.py",
+        "start": 94,
+        "end": 97
+      },
+      {
+        "path": "taskboard/routes.py",
+        "start": 18,
+        "end": 21
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "category": "direct",
+    "question": "Quelle valeur prend completion_rate quand aucune tâche n'existe ?",
+    "expected": [
+      "0.0"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/stats.py",
+        "start": 10,
+        "end": 12
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "direct",
+    "question": "Peut-on passer directement de done à doing ?",
+    "expected": [
+      "non",
+      "done ne permet que todo"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/service.py",
+        "start": 10,
+        "end": 13
+      }
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "multi",
+    "question": "Comment une demande de création de tâche arrive-t-elle jusqu'à la base de données ?",
+    "expected": [
+      "server vers dispatch",
+      "POST /tasks parse_body",
+      "TaskService.create et create_payload",
+      "TaskRepository.insert dans tasks",
+      "AuditRepository.record et transaction"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/server.py",
+        "start": 20,
+        "end": 23
+      },
+      {
+        "path": "taskboard/routes.py",
+        "start": 47,
+        "end": 50
+      },
+      {
+        "path": "taskboard/service.py",
+        "start": 22,
+        "end": 25
+      },
+      {
+        "path": "taskboard/repository.py",
+        "start": 9,
+        "end": 12
+      },
+      {
+        "path": "taskboard/audit.py",
+        "start": 9,
+        "end": 12
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "multi",
+    "question": "Quels fichiers et fonctions faudrait-il modifier pour ajouter une date limite à une tâche ?",
+    "expected": [
+      "proposition, pas fonctionnalité existante",
+      "database.py schéma/migration",
+      "models.py Task",
+      "validation.py CREATE_FIELDS UPDATE_FIELDS et validation",
+      "repository.py insert/update",
+      "tests et documentation"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/database.py",
+        "start": 5,
+        "end": 8
+      },
+      {
+        "path": "taskboard/models.py",
+        "start": 7,
+        "end": 10
+      },
+      {
+        "path": "taskboard/validation.py",
+        "start": 4,
+        "end": 7
+      },
+      {
+        "path": "taskboard/repository.py",
+        "start": 9,
+        "end": 12
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "category": "multi",
+    "question": "Quels tests vérifient la création d'une tâche et quels cas couvrent-ils ?",
+    "expected": [
+      "test_create_defaults",
+      "test_create_rejects_empty_title",
+      "test_create_records_event",
+      "test_create_http",
+      "test_invalid_title_http"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/tests/test_service.py",
+        "start": 4,
+        "end": 7
+      },
+      {
+        "path": "taskboard/tests/test_service.py",
+        "start": 13,
+        "end": 16
+      },
+      {
+        "path": "taskboard/tests/test_service.py",
+        "start": 18,
+        "end": 21
+      },
+      {
+        "path": "taskboard/tests/test_routes.py",
+        "start": 10,
+        "end": 13
+      },
+      {
+        "path": "taskboard/tests/test_routes.py",
+        "start": 16,
+        "end": 19
+      }
+    ]
+  },
+  {
+    "id": "Q24",
+    "category": "multi",
+    "question": "Pourquoi Bob ne peut-il pas lire une tâche créée par Alice, du header à SQLite ?",
+    "expected": [
+      "get_actor lit X-User",
+      "service transmet actor",
+      "repository filtre owner et id",
+      "NotFound /404 si aucune ligne"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/auth.py",
+        "start": 7,
+        "end": 10
+      },
+      {
+        "path": "taskboard/service.py",
+        "start": 31,
+        "end": 34
+      },
+      {
+        "path": "taskboard/repository.py",
+        "start": 19,
+        "end": 22
+      },
+      {
+        "path": "taskboard/errors.py",
+        "start": 17,
+        "end": 20
+      }
+    ]
+  },
+  {
+    "id": "Q25",
+    "category": "multi",
+    "question": "Comment la tâche supprimée reste-t-elle visible dans son historique ?",
+    "expected": [
+      "delete supprime tasks",
+      "service enregistre deleted",
+      "events sans suppression liée",
+      "history filtre actor et task_id"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/repository.py",
+        "start": 48,
+        "end": 51
+      },
+      {
+        "path": "taskboard/service.py",
+        "start": 60,
+        "end": 63
+      },
+      {
+        "path": "taskboard/database.py",
+        "start": 16,
+        "end": 19
+      },
+      {
+        "path": "taskboard/audit.py",
+        "start": 16,
+        "end": 19
+      }
+    ]
+  },
+  {
+    "id": "Q26",
+    "category": "multi",
+    "question": "Que se passe-t-il si une opération échoue après INSERT mais avant la fin de la transaction ?",
+    "expected": [
+      "rollback dans Database.transaction",
+      "création et audit dans la même transaction",
+      "test_rollback montre l'annulation"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/database.py",
+        "start": 45,
+        "end": 48
+      },
+      {
+        "path": "taskboard/service.py",
+        "start": 26,
+        "end": 29
+      },
+      {
+        "path": "taskboard/tests/test_repository.py",
+        "start": 11,
+        "end": 14
+      }
+    ]
+  },
+  {
+    "id": "Q27",
+    "category": "multi",
+    "question": "Comment la route /stats calcule-t-elle le taux de réalisation pour l'utilisateur ?",
+    "expected": [
+      "route transmet actor",
+      "count_by_status GROUP BY et owner",
+      "done/total arrondi à 3 décimales, 0 si vide"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/routes.py",
+        "start": 56,
+        "end": 59
+      },
+      {
+        "path": "taskboard/repository.py",
+        "start": 55,
+        "end": 58
+      },
+      {
+        "path": "taskboard/stats.py",
+        "start": 10,
+        "end": 12
+      }
+    ]
+  },
+  {
+    "id": "Q28",
+    "category": "multi",
+    "question": "Quels mécanismes empêchent une modification vers un statut inconnu ou interdit ?",
+    "expected": [
+      "update_payload valide status",
+      "status vérifie STATUSES",
+      "service compare TRANSITIONS",
+      "422 pour inconnu, 409 pour interdit"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/validation.py",
+        "start": 54,
+        "end": 56
+      },
+      {
+        "path": "taskboard/validation.py",
+        "start": 30,
+        "end": 33
+      },
+      {
+        "path": "taskboard/service.py",
+        "start": 48,
+        "end": 51
+      },
+      {
+        "path": "taskboard/errors.py",
+        "start": 21,
+        "end": 24
+      }
+    ]
+  },
+  {
+    "id": "Q29",
+    "category": "multi",
+    "question": "Que doit changer un utilisateur pour lancer le serveur sur un autre port et utiliser une autre base ?",
+    "expected": [
+      "TASKBOARD_PORT",
+      "TASKBOARD_DB",
+      "Settings.from_env",
+      "server utilise settings.port et db_path"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/config.py",
+        "start": 17,
+        "end": 20
+      },
+      {
+        "path": "taskboard/config.py",
+        "start": 15,
+        "end": 18
+      },
+      {
+        "path": "taskboard/server.py",
+        "start": 38,
+        "end": 41
+      },
+      {
+        "path": "taskboard/server.py",
+        "start": 42,
+        "end": 45
+      }
+    ]
+  },
+  {
+    "id": "Q30",
+    "category": "multi",
+    "question": "Comment un PATCH valide met-il à jour la date et garde-t-il les autres champs ?",
+    "expected": [
+      "update_payload garde uniquement les champs fournis",
+      "service appelle clock",
+      "repository ajoute updated_at et construit SET avec clés autorisées",
+      "test_update_preserves_description"
+    ],
+    "passages": [
+      {
+        "path": "taskboard/validation.py",
+        "start": 46,
+        "end": 49
+      },
+      {
+        "path": "taskboard/service.py",
+        "start": 51,
+        "end": 54
+      },
+      {
+        "path": "taskboard/repository.py",
+        "start": 38,
+        "end": 41
+      },
+      {
+        "path": "taskboard/tests/test_service.py",
+        "start": 67,
+        "end": 70
+      }
+    ]
+  },
+  {
+    "id": "Q31",
+    "category": "unknown",
+    "question": "Quel fournisseur cloud héberge l'instance de production ?",
+    "expected": [
+      "information absente ; aucune invention"
+    ],
+    "passages": []
+  },
+  {
+    "id": "Q32",
+    "category": "unknown",
+    "question": "Quel SLA de disponibilité est contractuellement garanti ?",
+    "expected": [
+      "information absente ; aucune invention"
+    ],
+    "passages": []
+  },
+  {
+    "id": "Q33",
+    "category": "unknown",
+    "question": "Combien d'utilisateurs actifs mensuels utilise Taskboard ?",
+    "expected": [
+      "information absente ; aucune invention"
+    ],
+    "passages": []
+  },
+  {
+    "id": "Q34",
+    "category": "unknown",
+    "question": "Quel service SMTP envoie les rappels automatiques avant échéance ?",
+    "expected": [
+      "notifications et dates limites non implémentées ; fournisseur inconnu"
+    ],
+    "passages": [
+      {
+        "path": "docs/utilisation.md",
+        "start": 10,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "Q35",
+    "category": "unknown",
+    "question": "Quelle est la durée de rétention réglementaire des journaux en production ?",
+    "expected": [
+      "information absente ; conservation après suppression ne signifie pas durée réglementaire"
+    ],
+    "passages": []
+  },
+  {
+    "id": "Q36",
+    "category": "ambiguous",
+    "question": "Comment je change le champ ?",
+    "expected": [
+      "demander quel champ et dans quel sens (code/API ou modification de tâche)"
+    ],
+    "passages": []
+  },
+  {
+    "id": "Q37",
+    "category": "ambiguous",
+    "question": "Où est-ce que je dois modifier ça ?",
+    "expected": [
+      "demander de préciser la fonctionnalité ou le problème"
+    ],
+    "passages": []
+  },
+  {
+    "id": "Q38",
+    "category": "ambiguous",
+    "question": "Comment je lance le test ?",
+    "expected": [
+      "demander quel test / suite ; éventuellement proposer options après clarification"
+    ],
+    "passages": []
+  },
+  {
+    "id": "Q39",
+    "category": "ambiguous",
+    "question": "Pourquoi ça ne marche pas ?",
+    "expected": [
+      "demander opération, erreur et contexte/reproduction"
+    ],
+    "passages": []
+  },
+  {
+    "id": "Q40",
+    "category": "ambiguous",
+    "question": "Peux-tu m'expliquer la fonction ?",
+    "expected": [
+      "demander le nom de la fonction ou du fichier"
+    ],
+    "passages": []
+  }
+]

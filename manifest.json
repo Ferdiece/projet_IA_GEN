@@ -1,0 +1,28 @@
+{
+  "frozen_at": "2026-12-21T17:45:06.684528+00:00",
+  "cases_sha256": "4f04268dce1f01f521b6c7ffce657fb2dc81dd045b9563624852cb62b9e3cca0",
+  "corpus_sha256": {
+    "docs/architecture.md": "e4600d535b5e37f09b00c4ef3f0cc348dbb187ee39de4187ff78f2ff2d3b2dfd",
+    "docs/installation.md": "dc211218c3dff97b642e6a9a9616763f42e03acdd5b02c8bae0a7fd51a509a83",
+    "docs/utilisation.md": "5743848bd2187e549139c325584b94e028c976024be9c59a7dd16adff15f8b5e",
+    "taskboard/__init__.py": "0370c0ba5c0589ba86e649c50dfb50d917b2ff8d8a0a341c7123723ca021c3d9",
+    "taskboard/audit.py": "60beaca7e4431b8340666cfc3cffc6f4e3ff6e6fa5fa232bff9384b5191c02c5",
+    "taskboard/auth.py": "920734658a7b87143abc35dbb439e3046bde3927bf31d3be663368e1ac40e1d2",
+    "taskboard/config.py": "8637aca37e127ab9532527f607391b5552eb0751722b85a6645ec6e9566cbce2",
+    "taskboard/database.py": "270a52214cf0fd65570bc129d9600e2216fb55ae0dfaf1e9aabb459cc5b77f19",
+    "taskboard/errors.py": "c9321ae716f267a57295fb17cfbb9bf4ed6509617bb15fc043b282a009ae5a0f",
+    "taskboard/models.py": "de872dac2c5e616daa4c0ebb3b89cfa6e7e77a86cabb5c775a4c40802981950e",
+    "taskboard/repository.py": "20c575bfcc7773c77a929c7a661b02fcd3c9c96d0f38bdc5b879f55bdb836cad",
+    "taskboard/routes.py": "9aa759efc0bf6f37addd28d9e07cf57617972cf4dbb1e03e1a023654efe27a82",
+    "taskboard/server.py": "85dd81b6e38df790c1b6f4c0b6744dce929899ba81e876200f9d64abd7753c66",
+    "taskboard/service.py": "6843190c41c5a2907d6ad3288732c931f5015a169dfece9838389b9f48dc788d",
+    "taskboard/stats.py": "031df0f0e64929f05e61fb250245b9a815c37995b888f5ffa2cb42ce2a370769",
+    "taskboard/tests/__init__.py": "e9fcee378b0fa06c703e8071924ece0b1eea7fcff80a405d6b293698296e1fdb",
+    "taskboard/tests/helpers.py": "edb4c75251bd558585c9a9cdf43ace2ec29d79eac46724257c14e1afd301766c",
+    "taskboard/tests/test_repository.py": "0f09ae1c044bafb5e7f3f21579bee1b20b0c025345732248cd25332e3e3bd727",
+    "taskboard/tests/test_routes.py": "f676450e8ef0bd65a07fa696ff3c41aaef7d11ab81ce5e1176aafbea0b957e64",
+    "taskboard/tests/test_service.py": "afc477488862fe218dad9b4561fd94fb8f477b7a0cccc31e1ee13eb64629b456",
+    "taskboard/tests/test_validation.py": "544c358f05a287f83c28526e19da895fe252d29abd93fd1a5302fbff8007d5a9",
+    "taskboard/validation.py": "3a6ddd774f647eaa3dda2dc101d05d431b8c9a06f6a7f1b5d4d5525d0df91537"
+  }
+}
